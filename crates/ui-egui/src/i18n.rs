@@ -66,7 +66,7 @@ pub fn host_lang(lang: Lang) -> craft_i18n::Lang {
 /// The `language` setting that follows the system.
 pub const AUTO: &str = "auto";
 
-/// The languages DeckCraft offers, as lowercase BCP 47 codes (also the `language` setting's value
+/// The languages ZankaSlides offers, as lowercase BCP 47 codes (also the `language` setting's value
 /// and the craft-i18n locale), when their catalogs are embedded. English first: it is the source
 /// language and the fallback. German (`de`) is neutral across Germany, Austria and Switzerland:
 /// `de-DE`, `de-AT`, `de_CH.UTF-8` … resolve to it.
@@ -148,7 +148,7 @@ pub fn lang_from_tag(tag: &str) -> Option<Lang> {
     I18N.match_tag(tag).and_then(|lang| Lang::from_code(I18N.code(lang)))
 }
 
-/// The first of the system's preferred languages DeckCraft has, in the user's order: someone
+/// The first of the system's preferred languages ZankaSlides has, in the user's order: someone
 /// who prefers French, then German, gets German rather than English.
 pub fn first_supported<'a>(tags: impl IntoIterator<Item = &'a str>) -> Option<Lang> {
     tags.into_iter().find_map(lang_from_tag)
@@ -244,7 +244,7 @@ pub fn location(loc: &str) -> String {
     loc.split(" › ").map(t).collect::<Vec<_>>().join(" › ")
 }
 
-/// A test language whose DeckCraft catalog is `source` (catalog format), so tests of lookup code
+/// A test language whose ZankaSlides catalog is `source` (catalog format), so tests of lookup code
 /// don't depend on the embedded catalogs' wording.
 #[cfg(test)]
 pub(crate) fn fixture_lang(code: &'static str, source: &'static str) -> Lang {

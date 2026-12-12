@@ -1,11 +1,11 @@
 //! Agents in the open window: while the ArtCraft Launcher's *Settings › AI agents* switch names
-//! DeckCraft, the window serves its control channel to agents on loopback.
+//! ZankaSlides, the window serves its control channel to agents on loopback.
 //!
 //! The switch, the control server, its token and the connection file `deckcraft-cli mcp` finds the
 //! window by are the framework's (`craft::automation::agents::AgentSwitch` and `AgentLink`).
-//! DeckCraft supplies its agent settings (saved by `app.agents`), answers the requests with its own
+//! ZankaSlides supplies its agent settings (saved by `app.agents`), answers the requests with its own
 //! control methods ([`crate::control`]) and confines every file they open or save to the agent
-//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/DeckCraft`
+//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/ZankaSlides`
 //! for an empty one. Without a folder of a kind, that kind of access is refused.
 
 use std::path::{Path, PathBuf};
@@ -19,10 +19,10 @@ use serde_json::{Value, json};
 
 use crate::SlideApp;
 
-/// The id the ArtCraft Launcher's app list names DeckCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names ZankaSlides by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "deckcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/DeckCraft`).
-pub const APP_NAME: &str = "DeckCraft";
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/ZankaSlides`).
+pub const APP_NAME: &str = "ZankaSlides";
 /// The id of the Preferences page of the agent settings, and the key they sit under in its draft.
 pub const PAGE: &str = "integrations";
 /// The page's title in Preferences, as PhotoCraft names it.
@@ -89,9 +89,9 @@ impl Agents {
         self.switch.mcp_flag()
     }
 
-    /// Whether the launcher's switch lets agents use DeckCraft now.
+    /// Whether the launcher's switch lets agents use ZankaSlides now.
     pub fn allowed(&self) -> bool {
-        // DeckCraft had no agent consent of its own before the switch.
+        // ZankaSlides had no agent consent of its own before the switch.
         self.switch.allows(false)
     }
 

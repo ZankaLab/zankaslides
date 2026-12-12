@@ -1,4 +1,4 @@
-//! macOS: notice when DeckCraft runs from somewhere Finder can't make it the default app (#1305).
+//! macOS: notice when ZankaSlides runs from somewhere Finder can't make it the default app (#1305).
 //!
 //! Finder's Get Info › Change All records the app by its path. An app started from the mounted
 //! disk image, or from Downloads while it is still quarantined, runs from a read-only `/Volumes/…`
@@ -24,14 +24,14 @@ impl Misplaced {
     pub fn message(&self) -> &'static str {
         match self {
             Self::Volume => {
-                "DeckCraft is running from a mounted volume or disk image: drag it to Applications, eject the volume and reopen it to make it the default app"
+                "ZankaSlides is running from a mounted volume or disk image: drag it to Applications, eject the volume and reopen it to make it the default app"
             }
-            Self::Translocated => "DeckCraft is running from a temporary location: move it to Applications and reopen it to make it the default app",
+            Self::Translocated => "ZankaSlides is running from a temporary location: move it to Applications and reopen it to make it the default app",
         }
     }
 }
 
-/// Classify the path of the running executable (`…/DeckCraft.app/Contents/MacOS/DeckCraft`).
+/// Classify the path of the running executable (`…/ZankaSlides.app/Contents/MacOS/ZankaSlides`).
 pub fn check(exe: &Path) -> Option<Misplaced> {
     let s = exe.to_str()?;
     if s.contains("/AppTranslocation/") {
@@ -55,21 +55,21 @@ mod tests {
     #[test]
     /// A disk image or any other mounted volume is no place to make an app the default from.
     fn a_mounted_volume_is_misplaced() {
-        assert_eq!(exe("/Volumes/DeckCraft/DeckCraft.app/Contents/MacOS/DeckCraft"), Some(Misplaced::Volume));
+        assert_eq!(exe("/Volumes/ZankaSlides/ZankaSlides.app/Contents/MacOS/ZankaSlides"), Some(Misplaced::Volume));
     }
 
     #[test]
     /// Gatekeeper's temporary App Translocation path is misplaced.
     fn a_translocated_app_is_misplaced() {
-        let p = "/private/var/folders/ab/xyz/T/AppTranslocation/6F1B/d/DeckCraft.app/Contents/MacOS/DeckCraft";
+        let p = "/private/var/folders/ab/xyz/T/AppTranslocation/6F1B/d/ZankaSlides.app/Contents/MacOS/ZankaSlides";
         assert_eq!(exe(p), Some(Misplaced::Translocated));
     }
 
     #[test]
     /// Applications folders and a development build raise no hint.
     fn installed_apps_are_fine() {
-        assert_eq!(exe("/Applications/DeckCraft.app/Contents/MacOS/DeckCraft"), None);
-        assert_eq!(exe("/Users/a/Applications/DeckCraft.app/Contents/MacOS/DeckCraft"), None);
+        assert_eq!(exe("/Applications/ZankaSlides.app/Contents/MacOS/ZankaSlides"), None);
+        assert_eq!(exe("/Users/a/Applications/ZankaSlides.app/Contents/MacOS/ZankaSlides"), None);
         assert_eq!(exe("/Users/a/src/deckcraft/target/release/deckcraft"), None);
     }
 

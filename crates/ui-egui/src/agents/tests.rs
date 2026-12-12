@@ -54,7 +54,7 @@ fn window_with_agents(base: &Path, switch: AgentSwitch) -> (Harness, Arc<Mutex<V
         into.lock().unwrap().push(settings.clone());
         Ok(())
     });
-    let agents = Agents::new(Some(base.join("settings")), "DeckCraft test".into(), switch, settings, save).with_default_folder(None);
+    let agents = Agents::new(Some(base.join("settings")), "ZankaSlides test".into(), switch, settings, save).with_default_folder(None);
     harness.state_mut().with_agents(agents);
     harness.run_steps(2);
     (harness, saved)
@@ -89,7 +89,7 @@ fn agent_request(harness: &mut Harness, client: &mut Option<ControlClient>, meth
     r
 }
 
-// With the launcher's switch naming DeckCraft, the window serves agents on loopback and publishes
+// With the launcher's switch naming ZankaSlides, the window serves agents on loopback and publishes
 // where; their requests open and save only inside the agent folders, the window's own file
 // service included, while the person is not confined.
 #[test]

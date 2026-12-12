@@ -32,7 +32,7 @@ pub struct Tokens {
     pub hover: Color32,
     pub pressed: Color32,
     pub selected: Color32,
-    /// DeckCraft's accent (tabs underline, selected thumbnail, primary buttons).
+    /// ZankaSlides's accent (tabs underline, selected thumbnail, primary buttons).
     pub accent: Color32,
     pub accent_text: Color32,
     pub contextual: Color32,
@@ -265,7 +265,7 @@ pub fn to_color32(c: deckcraft_color::Rgba) -> Color32 {
     Color32::from_rgba_unmultiplied(c.r, c.g, c.b, c.a)
 }
 
-/// DeckCraft's overrides of the suite's size sets (`sizes.json`): its interface type scale, title and status bar heights, surface rounding, File page column and the slide's fit margin (0.19's 28 points). One
+/// ZankaSlides's overrides of the suite's size sets (`sizes.json`): its interface type scale, title and status bar heights, surface rounding, File page column and the slide's fit margin (0.19's 28 points). One
 /// shared value, so every root that carries it keeps one identity for the token cache.
 pub fn app_sizes() -> std::sync::Arc<craft::theme::AppSizes> {
     static SIZES: std::sync::LazyLock<std::sync::Arc<craft::theme::AppSizes>> =
@@ -273,7 +273,7 @@ pub fn app_sizes() -> std::sync::Arc<craft::theme::AppSizes> {
     SIZES.clone()
 }
 
-/// The app's root values before the frame's own: [`RootEnv`](craft::ui::runtime::env::RootEnv) with DeckCraft's sizes,
+/// The app's root values before the frame's own: [`RootEnv`](craft::ui::runtime::env::RootEnv) with ZankaSlides's sizes,
 /// and number fields that write their number and unit as one run at their start, to two decimals ("1.39″", "0.75 pt")
 /// and whole percents, as the old app's fields did. Value menus (Zoom, Change Colors, Paste) mark their current value
 /// with the selection fill and no radio circles, as the old app's plain lists did.

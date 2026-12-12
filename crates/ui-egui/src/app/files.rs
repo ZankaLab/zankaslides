@@ -102,7 +102,7 @@ fn open_request(purpose: &str) -> PickRequest {
         "theme" => request.filter("Themes and presentations", &["thmx", "pptx", "potx", "ppsx"]).filter("Office Theme", &["thmx"]),
         _ => request
             .filter("Presentations", &["deckcraft", "pptx", "potx", "ppsx", "ppt", "pot", "pps"])
-            .filter("DeckCraft", &["deckcraft"])
+            .filter("ZankaSlides", &["deckcraft"])
             .filter("PowerPoint", &["pptx", "potx", "ppsx"])
             .filter("PowerPoint 97-2003", &["ppt", "pot", "pps"])
             .filter("Outline", &["txt", "md", "rtf"]),
@@ -171,7 +171,7 @@ fn command_for(purpose: FilePurpose, name: &str, bytes: &[u8]) -> Result<&'stati
         FilePurpose::Open => open_command(name),
         FilePurpose::Infer => infer_command(name, bytes),
     };
-    cmd.ok_or_else(|| format!("{name}: DeckCraft can't open this kind of file"))
+    cmd.ok_or_else(|| format!("{name}: ZankaSlides can't open this kind of file"))
 }
 
 impl SlideApp {
@@ -252,7 +252,7 @@ impl SlideApp {
             "rtf" => ("rtf", "rtf", false),
             "deckcraft" => ("deckcraft", "deckcraft", false),
             "gif" => ("gif", "gif", false),
-            other => return self.file_failure(format!("DeckCraft can't export “{other}”")),
+            other => return self.file_failure(format!("ZankaSlides can't export “{other}”")),
         };
         let suggested = self.suggested_name(ext);
         let files = match format {
@@ -276,7 +276,7 @@ impl SlideApp {
         self.submit_save(uid, source, files, &suggested, false, instance)
     }
 
-    /// File › Print: DeckCraft prints through a PDF. On the desktop the PDF (with the Print page's
+    /// File › Print: ZankaSlides prints through a PDF. On the desktop the PDF (with the Print page's
     /// layout, slides and options) is written to the temporary folder and opened in the system's
     /// PDF viewer, which has the printers; on the web it downloads.
     pub fn print_pdf(&mut self, params: Value) -> bool {
@@ -503,7 +503,7 @@ impl SlideApp {
     /// It opens as File › Open opens it on the desktop: a presentation as itself, an outline
     /// (.txt, .md, .rtf) as a new untitled presentation. The name is the presentation's file only
     /// when the page sent one with a presentation extension and the file is an intact
-    /// presentation, so Save hands it back under that name and format (except a type DeckCraft
+    /// presentation, so Save hands it back under that name and format (except a type ZankaSlides
     /// can't write, such as a legacy .slidecraft, which Save writes as a new .deckcraft); anything
     /// else (no name, an outline, a damaged file opened as a repaired copy) is untitled, and its
     /// first Save is a new file. The first presentation that opens takes the place of the empty one host mode started
@@ -867,10 +867,10 @@ impl SlideApp {
         let title = d.title();
         let (name, format, refused) = save_target(own.as_deref(), &title);
         if let Some(original) = refused {
-            // A file DeckCraft can't write (.pptm, a legacy .slidecraft …) is never written in
+            // A file ZankaSlides can't write (.pptm, a legacy .slidecraft …) is never written in
             // place: Save asks for a new file instead, as an untitled document's Save does.
             let ext = Path::new(&name).extension().unwrap_or_default().to_string_lossy();
-            self.set_status(format!("DeckCraft can't save {original} in its file type; choose a name to save a copy as .{ext}"));
+            self.set_status(format!("ZankaSlides can't save {original} in its file type; choose a name to save a copy as .{ext}"));
             own = None;
         }
         let bytes = match save_bytes(&snapshot, format) {
@@ -1066,7 +1066,7 @@ impl SlideApp {
                     let format = presentation_save_format(&out.to_string_lossy()).ok_or_else(|| {
                         let allowed = WRITABLE_EXTENSIONS.iter().copied().filter(|format| is_presentation_save_format(format)).collect::<Vec<_>>();
                         format!(
-                            "DeckCraft can't save the file type of {} as a presentation. Choose .{} or use Export to make a copy.",
+                            "ZankaSlides can't save the file type of {} as a presentation. Choose .{} or use Export to make a copy.",
                             out.display(),
                             allowed.join(", .")
                         )

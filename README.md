@@ -1,3 +1,13 @@
+# ZankaSlides
+
+**ZankaSlides** is part of **ZankaStudios** (PowerPoint-style). It is a fork of [DeckCraft](https://github.com/storytold/deckcraft) by the ArtCraft Team (MIT OR Apache-2.0) with its own name, icon and branding; ZankaStudios is not affiliated with ArtCraft. See [NOTICE](NOTICE).
+
+Build: `cargo build --release -p deckcraft` (the program is `zankaslides.exe`). Upstream updates: `git fetch upstream && git merge upstream/main`.
+
+The upstream README follows.
+
+---
+
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>

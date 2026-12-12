@@ -493,7 +493,7 @@ fn ctrl_v_pastes_the_picture_a_browser_copied_not_its_link() {
     let url = "https://github.com/storytold/deckcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.deckcraft.png";
     let caption = format!("{url}\nDeckCraft icon: a presentation screen with a bar chart on an orange tile");
     for (text, html, with_picture, pictures_after) in [
-        (caption.clone(), Some(format!("<img src=\"{url}\" alt=\"DeckCraft icon\">")), true, 1),
+        (caption.clone(), Some(format!("<img src=\"{url}\" alt=\"ZankaSlides icon\">")), true, 1),
         (url.to_string(), None, true, 1),
         // Firefox's text/x-moz-url is UTF-16; read as UTF-8 it carries NULs.
         (url.chars().flat_map(|c| [c, '\0']).collect(), None, true, 1),
@@ -1984,7 +1984,7 @@ fn an_unanswered_text_only_request_does_not_drop_a_later_picture_and_textless_co
     assert_eq!(h.state().session.active().unwrap().doc.slides[0].shape(title).unwrap().text.as_ref().unwrap().text(), "Keep me");
 }
 
-/// A host with no readable system clipboard (the web app) still pastes the text last copied inside DeckCraft.
+/// A host with no readable system clipboard (the web app) still pastes the text last copied inside ZankaSlides.
 #[test]
 fn paste_and_match_formatting_falls_back_to_the_text_copied_inside_the_app() {
     let mut h = crate::test_harness::harness(Session::with_new(), Services::default());

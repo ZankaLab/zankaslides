@@ -5,7 +5,12 @@ edition.workspace = true
 license.workspace = true
 description = "DeckCraft desktop app"
 publish = false
-default-run = "deckcraft"
+default-run = "zankaslides"
+
+# The crate keeps its upstream name for simple merges; the program is zankaslides.exe.
+[[bin]]
+name = "zankaslides"
+path = "src/main.rs"
 
 [lints]
 workspace = true

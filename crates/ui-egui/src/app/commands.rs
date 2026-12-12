@@ -368,8 +368,8 @@ impl SlideApp {
                 self.open_dialog(d, p.clone());
             }
             "app.links" => {
-                use deckcraft_engine::links::{APP_PAGE, APPS, DISCORD, GITHUB, WEBSITE};
-                return Ok(json!({"discord": DISCORD, "website": WEBSITE, "apps": APPS, "appPage": APP_PAGE, "github": GITHUB}));
+                use deckcraft_engine::links::{APP_PAGE, APPS, GITHUB, WEBSITE};
+                return Ok(json!({"website": WEBSITE, "apps": APPS, "appPage": APP_PAGE, "github": GITHUB}));
             }
             _ => return Err(format!("unknown UI command `{id}`")),
         }

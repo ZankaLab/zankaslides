@@ -273,7 +273,7 @@ fn save_as_and_export_run_the_file_commands() {
 }
 
 /// The bug this prevents: Save of an opened .pptm (Open XML bytes, so it keeps its path) wrote
-/// native DeckCraft bytes over it in place.
+/// native ZankaSlides bytes over it in place.
 #[test]
 fn save_of_an_opened_pptm_asks_for_a_new_file_and_leaves_it_alone() {
     let original = deckcraft_engine::cmd::file::save_bytes(&Session::with_new().doc().unwrap().doc, "pptx").unwrap();
@@ -313,7 +313,7 @@ fn save_as_to_an_unwritable_extension_is_refused() {
 
     h.state_mut().save_as_dialog("deckcraft");
 
-    assert!(files.file(Path::new("other.pptm")).is_none(), "nothing is written under a type DeckCraft can't write");
+    assert!(files.file(Path::new("other.pptm")).is_none(), "nothing is written under a type ZankaSlides can't write");
     assert!(files.written().is_empty());
     let status = h.state().status.as_ref().map(|(msg, _)| msg.clone()).unwrap_or_default();
     assert!(status.contains("file type"), "the status says why: {status}");

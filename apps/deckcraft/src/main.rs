@@ -1,4 +1,4 @@
-//! DeckCraft desktop app.
+//! ZankaSlides desktop app.
 //!
 //! Usage: `deckcraft [--control <port>] [--control-token <token> | --control-token-file <path>] [--sample] [--show] [files…]`
 //! A PowerPoint Show (`.ppsx`) given last starts its slide show, as a double-click does in PowerPoint.
@@ -118,7 +118,7 @@ fn write_agent_settings(dir: &std::path::Path, settings: &craft::automation::age
 }
 
 /// Agents in the open window (`deckcraft_ui_egui::agents`): while the ArtCraft Launcher's switch
-/// names DeckCraft, the window serves agents on loopback and publishes the connection in its
+/// names ZankaSlides, the window serves agents on loopback and publishes the connection in its
 /// settings folder `dir`, where `deckcraft-cli mcp` finds it. A connection file a crashed run left
 /// is removed first. With `--control` (`launched`, the server it started, or `None` when it
 /// couldn't listen) that channel serves the whole run and the link stays off.
@@ -134,7 +134,7 @@ fn agents_link(ctx: &egui::Context, dir: std::path::PathBuf, control: bool, laun
     let save: SaveFn = Box::new(move |settings| {
         write_agent_settings(&save_dir, settings).map_err(|e| format!("couldn't save the agent settings in {}: {e}", save_dir.display()))
     });
-    let version = format!("DeckCraft {}", deckcraft_ui_egui::flavor::version());
+    let version = format!("ZankaSlides {}", deckcraft_ui_egui::flavor::version());
     let agents = Agents::new(Some(dir.clone()), version, switch, agent_settings::read_settings(&dir), save);
     if control { agents.launched_with_control(launched.map(|l| l.addr.port())) } else { agents }
 }
@@ -236,7 +236,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
         && argv.first().is_some_and(|arg| arg == "--version" || arg == "-V")
     {
         use std::io::Write as _;
-        let _ = writeln!(std::io::stdout(), "DeckCraft {}", build_flavor::version(build_flavor::COMPILED, deckcraft_ui_egui::flavor::version()));
+        let _ = writeln!(std::io::stdout(), "ZankaSlides {}", build_flavor::version(build_flavor::COMPILED, deckcraft_ui_egui::flavor::version()));
         return None;
     }
     let early = launch_profile::prepare(build_flavor::COMPILED, argv).unwrap_or_else(|error| {
@@ -247,7 +247,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
     // [--] --version`: answered before process identity, IPC or any window.
     if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 && early.is_version_query() {
         use std::io::Write as _;
-        let _ = writeln!(std::io::stdout(), "DeckCraft {}", build_flavor::version(build_flavor::COMPILED, deckcraft_ui_egui::flavor::version()));
+        let _ = writeln!(std::io::stdout(), "ZankaSlides {}", build_flavor::version(build_flavor::COMPILED, deckcraft_ui_egui::flavor::version()));
         return None;
     }
     if let Err(error) = initialize_nightly_process_identity() {
@@ -283,18 +283,18 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 }
 
 fn report_launch_profile_error(error: &str) {
-    eprintln!("DeckCraft launch profile: {error}");
+    eprintln!("ZankaSlides launch profile: {error}");
     let desktop_session = cfg!(windows)
         || cfg!(target_os = "macos")
         || (cfg!(target_os = "linux") && ["DISPLAY", "WAYLAND_DISPLAY"].into_iter().any(|key| std::env::var_os(key).is_some_and(|v| !v.is_empty())));
     if refusal_dialog(build_flavor::COMPILED, desktop_session, cfg!(target_os = "macos")) {
         if let Err(error) = initialize_nightly_process_identity() {
-            eprintln!("DeckCraft launch profile: {error}");
+            eprintln!("ZankaSlides launch profile: {error}");
             return;
         }
         #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
         let _ = rfd::MessageDialog::new()
-            .set_title("DeckCraft Nightly")
+            .set_title("ZankaSlides Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -317,7 +317,7 @@ fn main() -> eframe::Result {
         option_env!("DECKCRAFT_BUILD_SHA"),
     )
     .unwrap_or_else(|error| {
-        eprintln!("DeckCraft Nightly session state: {error}");
+        eprintln!("ZankaSlides Nightly session state: {error}");
         (None, false)
     });
     let previous_unclean = watch.as_ref().is_some_and(nightly_session::Session::previous_unclean);
@@ -327,13 +327,13 @@ fn main() -> eframe::Result {
     let exit_notice = notice_shown.clone();
     // The engine's first Session chains its panic hook to the platform crash hook.
     let logger = logs::install(NAMES);
-    logs::crash::install("DeckCraft", env!("CARGO_PKG_VERSION"), None);
+    logs::crash::install("ZankaSlides", env!("CARGO_PKG_VERSION"), None);
     // Nightly is managed by ArtCraft Launcher: no stable self-update helper runs in it.
     if !nightly
         && let Some(done) = craft_update::self_update::finish(&deckcraft_ui_egui::UPDATE_APP, &std::env::args_os().skip(1).collect::<Vec<_>>())
     {
         if let Err(e) = done {
-            eprintln!("DeckCraft update helper failed: {e}");
+            eprintln!("ZankaSlides update helper failed: {e}");
             std::process::exit(1);
         }
         return Ok(());
@@ -353,7 +353,7 @@ fn main() -> eframe::Result {
         }
         Startup::Run { control, files, sample, show } => (control, files, sample, show),
     };
-    log::info!("DeckCraft {} ({} {})", deckcraft_ui_egui::flavor::version(), std::env::consts::OS, std::env::consts::ARCH);
+    log::info!("ZankaSlides {} ({} {})", deckcraft_ui_egui::flavor::version(), std::env::consts::OS, std::env::consts::ARCH);
 
     // The log file lives under the settings directory; opened after the arguments, so `--help` and
     // `--version` leave no file behind. Records logged until now are written to it first.
@@ -368,15 +368,15 @@ fn main() -> eframe::Result {
             }
         }
     }
-    logs::crash::install("DeckCraft", env!("CARGO_PKG_VERSION"), log_dir);
+    logs::crash::install("ZankaSlides", env!("CARGO_PKG_VERSION"), log_dir);
     #[cfg(all(unix, not(target_os = "macos")))]
     let backend = match display::choose_from_env() {
         display::Choice::X11 => Backend::X11,
         display::Choice::Default => Backend::from_env(),
         display::Choice::None => {
-            // winit's own error says little to someone who started DeckCraft from a console.
+            // winit's own error says little to someone who started ZankaSlides from a console.
             log::error!("no display: DISPLAY and WAYLAND_DISPLAY are not set");
-            eprintln!("DeckCraft needs a graphical session: neither DISPLAY nor WAYLAND_DISPLAY is set.");
+            eprintln!("ZankaSlides needs a graphical session: neither DISPLAY nor WAYLAND_DISPLAY is set.");
             Backend::from_env()
         }
     };
@@ -503,9 +503,9 @@ fn main() -> eframe::Result {
                 deckcraft_engine::spell::set_user_dictionary_path(dictionary);
             }
             if session_unavailable {
-                app.set_status("Another DeckCraft Nightly window owns this profile: its session health is unavailable here.");
+                app.set_status("Another ZankaSlides Nightly window owns this profile: its session health is unavailable here.");
             } else if previous_unclean {
-                app.set_status("DeckCraft Nightly closed unexpectedly last time.");
+                app.set_status("ZankaSlides Nightly closed unexpectedly last time.");
                 creator_notice.store(true, std::sync::atomic::Ordering::Relaxed);
             }
             if sample && let Err(e) = deckcraft_engine::sample::open_sample(&mut app.session) {
@@ -554,7 +554,7 @@ mod tests {
     #[test]
     fn both_crates_agree_on_the_compiled_channel() {
         assert_eq!(build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1, deckcraft_ui_egui::flavor::is_nightly());
-        assert_eq!(deckcraft_ui_egui::os_window::name_for(deckcraft_ui_egui::os_window::LaunchIdentity::NightlyV1), "DeckCraft Nightly");
+        assert_eq!(deckcraft_ui_egui::os_window::name_for(deckcraft_ui_egui::os_window::LaunchIdentity::NightlyV1), "ZankaSlides Nightly");
     }
 
     /// Repeated exit paths must not finish a successor's Nightly record or start an update twice.
@@ -610,7 +610,7 @@ mod tests {
     /// Every desktop offers the same file types: macOS (`CFBundleTypeExtensions` and the native
     /// type's extension in `Info.plist.in`), Windows (`SupportedTypes` in `deckcraft.wxs`) and
     /// Linux (`MimeType` in the desktop file). A format added to one installer must reach the
-    /// others, and each must be one Finder, Explorer or the file manager can hand to DeckCraft.
+    /// others, and each must be one Finder, Explorer or the file manager can hand to ZankaSlides.
     #[test]
     fn every_desktop_offers_the_same_file_types() {
         let plist = include_str!("../../../packaging/macos/Info.plist.in");

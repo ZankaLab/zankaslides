@@ -1,4 +1,4 @@
-//! DeckCraft's settings representation and independent import of legacy UI and preference files.
+//! ZankaSlides's settings representation and independent import of legacy UI and preference files.
 //! The framework store owns persistence; application values are brought into range before use.
 
 use std::path::Path;
